@@ -6,7 +6,7 @@ class Contact < ApplicationRecord
   validates :name, presence: true, length: { minimum: 2, maximum: 100, allow_blank: true }
   validates :email, presence: true,
                     uniqueness: true,
-                    format: { with: URI::MailTo::EMAIL_REGEXP }
+                    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
   # El teléfono es opcional; si se escribe, solo dígitos, +, - y espacios.
   validates :phone, format: { with: /\A[0-9+\-\s]{7,15}\z/ }, allow_blank: true
 

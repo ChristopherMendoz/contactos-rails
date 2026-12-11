@@ -1,0 +1,19 @@
+<% content_for :title, @contact.name %>
+
+<h1><%= @contact.name %></h1>
+
+<dl>
+  <dt>Correo electrónico</dt>
+  <dd><%= @contact.email %></dd>
+
+  <dt>Teléfono</dt>
+  <dd><%= @contact.phone.presence || "Sin teléfono" %></dd>
+
+  <dt>Notas</dt>
+  <dd><%= simple_format(h(@contact.notes.presence || "Sin notas")) %></dd>
+
+  <dt>Creado</dt>
+  <dd><%= l @contact.created_at, format: :short %></dd>
+</dl>
+
+<p><%= link_to "Volver a la lista", contacts_path %></p>

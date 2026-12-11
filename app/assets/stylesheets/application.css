@@ -78,3 +78,18 @@ dd {
   padding: 0.5rem 1rem;
   margin-bottom: 1rem;
 }
+
+/* El botón Eliminar se ve como un enlace para que encaje en la tabla y el detalle. */
+.en-linea {
+  display: inline;
+}
+
+.boton-enlace {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #c92a2a;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

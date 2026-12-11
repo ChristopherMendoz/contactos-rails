@@ -1,0 +1,5 @@
+<%# turbo_confirm: Turbo muestra un cuadro de confirmación antes de enviar el DELETE. %>
+<%= button_to "Eliminar", contact,
+      method: :delete,
+      class: "boton-enlace",
+      form: { class: "en-linea", data: { turbo_confirm: "¿Seguro que quieres eliminar a #{contact.name}? Esta acción no se puede deshacer." } } %>

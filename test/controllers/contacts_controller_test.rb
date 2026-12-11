@@ -118,4 +118,28 @@ class ContactsControllerTest < ActionDispatch::IntegrationTest
     patch contact_path(id: 0), params: { contact: { name: "X" } }
     assert_response :not_found
   end
+
+  test "destroy elimina el contacto y redirige a la lista con aviso" do
+    assert_difference("Contact.count", -1) do
+      delete contact_path(@ana)
+    end
+    assert_redirected_to contacts_path
+    assert_response :see_other
+    follow_redirect!
+    assert_select ".aviso-notice", "Contacto eliminado correctamente."
+  end
+
+  test "destroy de un contacto inexistente responde 404" do
+    assert_no_difference("Contact.count") do
+      delete contact_path(id: 0)
+    end
+    assert_response :not_found
+  end
+
+  test "index y show tienen botón eliminar con confirmación" do
+    get contacts_path
+    assert_select "form[action=?][data-turbo-confirm]", contact_path(@ana)
+    get contact_path(@ana)
+    assert_select "form[action=?][data-turbo-confirm*=?]", contact_path(@ana), "Ana Pérez"
+  end
 end

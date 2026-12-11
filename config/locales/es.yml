@@ -1,0 +1,22 @@
+es:
+  activerecord:
+    models:
+      contact: Contacto
+    attributes:
+      contact:
+        name: Nombre
+        email: Correo electrónico
+        phone: Teléfono
+        notes: Notas
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: no puede estar en blanco
+      invalid: no tiene un formato válido
+      taken: ya está en uso
+      too_short:
+        one: es demasiado corto (mínimo 1 carácter)
+        other: es demasiado corto (mínimo %{count} caracteres)
+      too_long:
+        one: es demasiado largo (máximo 1 carácter)
+        other: es demasiado largo (máximo %{count} caracteres)

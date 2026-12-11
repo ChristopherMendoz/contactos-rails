@@ -1,5 +1,5 @@
 class ContactsController < ApplicationController
-  before_action :set_contact, only: %i[show edit update]
+  before_action :set_contact, only: %i[show edit update destroy]
 
   def index
     @contacts = Contact.ordenados
@@ -31,6 +31,12 @@ class ContactsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @contact.destroy
+    # 303 See Other: Turbo lo necesita para seguir la redirección tras un DELETE.
+    redirect_to contacts_path, notice: "Contacto eliminado correctamente.", status: :see_other
   end
 
   private

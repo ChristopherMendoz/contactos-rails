@@ -18,5 +18,6 @@
 
 <p>
   <%= link_to "Editar", edit_contact_path(@contact) %> |
+  <%= render "contacts/boton_eliminar", contact: @contact %> |
   <%= link_to "Volver a la lista", contacts_path %>
 </p>

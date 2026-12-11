@@ -3,6 +3,9 @@ es:
     formats:
       short: "%d/%m/%Y %H:%M"
   activerecord:
+    errors:
+      messages:
+        record_invalid: "La validación falló: %{errors}"
     models:
       contact: Contacto
     attributes:

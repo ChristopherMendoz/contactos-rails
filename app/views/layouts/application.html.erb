@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
     <title><%= content_for(:title) || "Contactos Rails" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +24,18 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <nav>
+        <%= link_to "Contactos", root_path, class: "marca" %>
+      </nav>
+    </header>
+
+    <main>
+      <% flash.each do |tipo, mensaje| %>
+        <p class="aviso aviso-<%= tipo %>"><%= mensaje %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>

@@ -53,4 +53,69 @@ class ContactsControllerTest < ActionDispatch::IntegrationTest
     get contact_path(id: 0)
     assert_response :not_found
   end
+
+  test "new muestra el formulario" do
+    get new_contact_path
+    assert_response :success
+    assert_select "form[action=?]", contacts_path
+    assert_select "input[name=?]", "contact[email]"
+  end
+
+  test "create con datos válidos guarda y redirige al contacto" do
+    assert_difference("Contact.count", 1) do
+      post contacts_path, params: { contact: { name: "Luis Gómez", email: "luis@example.com", phone: "555-987-6543" } }
+    end
+    assert_redirected_to contact_path(Contact.find_by!(email: "luis@example.com"))
+    follow_redirect!
+    assert_select ".aviso-notice", "Contacto creado correctamente."
+  end
+
+  test "create con datos inválidos muestra los errores en español" do
+    assert_no_difference("Contact.count") do
+      post contacts_path, params: { contact: { name: "", email: "no-es-un-email" } }
+    end
+    assert_response :unprocessable_entity
+    assert_select ".errores li", "Nombre no puede estar en blanco"
+    assert_select ".errores li", "Correo electrónico no tiene un formato válido"
+  end
+
+  test "create con email repetido muestra el error de unicidad" do
+    assert_no_difference("Contact.count") do
+      post contacts_path, params: { contact: { name: "Otra Ana", email: "ANA@example.com" } }
+    end
+    assert_response :unprocessable_entity
+    assert_select ".errores li", "Correo electrónico ya está en uso"
+  end
+
+  test "create ignora parámetros no permitidos" do
+    post contacts_path, params: { contact: { name: "Luis Gómez", email: "luis@example.com", id: 999, created_at: 1.year.ago } }
+    assert_not_equal 999, Contact.find_by!(email: "luis@example.com").id
+    assert Contact.find_by!(email: "luis@example.com").created_at > 1.day.ago
+  end
+
+  test "edit muestra el formulario con los datos actuales" do
+    get edit_contact_path(@ana)
+    assert_response :success
+    assert_select "input[name=?][value=?]", "contact[name]", "Ana Pérez"
+  end
+
+  test "update con datos válidos cambia el contacto y redirige" do
+    patch contact_path(@ana), params: { contact: { name: "Ana María Pérez" } }
+    assert_redirected_to contact_path(@ana)
+    assert_equal "Ana María Pérez", @ana.reload.name
+    follow_redirect!
+    assert_select ".aviso-notice", "Contacto actualizado correctamente."
+  end
+
+  test "update con datos inválidos muestra errores y no cambia nada" do
+    patch contact_path(@ana), params: { contact: { name: "", email: "ana@example.com" } }
+    assert_response :unprocessable_entity
+    assert_select ".errores li", "Nombre no puede estar en blanco"
+    assert_equal "Ana Pérez", @ana.reload.name
+  end
+
+  test "update de un contacto inexistente responde 404" do
+    patch contact_path(id: 0), params: { contact: { name: "X" } }
+    assert_response :not_found
+  end
 end

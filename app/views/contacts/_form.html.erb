@@ -1,0 +1,35 @@
+<%= form_with model: contact do |form| %>
+  <% if contact.errors.any? %>
+    <div class="errores">
+      <p>No se pudo guardar el contacto:</p>
+      <ul>
+        <% contact.errors.full_messages.each do |mensaje| %>
+          <li><%= mensaje %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="campo">
+    <%= form.label :name, "Nombre" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :email, "Correo electrónico" %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :phone, "Teléfono" %>
+    <%= form.telephone_field :phone %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :notes, "Notas" %>
+    <%= form.text_area :notes, rows: 4 %>
+  </div>
+
+  <%= form.submit "Guardar" %>
+  <%= link_to "Cancelar", contact.persisted? ? contact : contacts_path %>
+<% end %>

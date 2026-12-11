@@ -2,6 +2,8 @@
 
 <h1>Contactos</h1>
 
+<p><%= link_to "Nuevo contacto", new_contact_path %></p>
+
 <% if @contacts.any? %>
   <table>
     <thead>
@@ -9,7 +11,7 @@
         <th>Nombre</th>
         <th>Correo electrónico</th>
         <th>Teléfono</th>
-        <th></th>
+        <th colspan="2"></th>
       </tr>
     </thead>
     <tbody>

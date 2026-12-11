@@ -16,4 +16,7 @@
   <dd><%= l @contact.created_at, format: :short %></dd>
 </dl>
 
-<p><%= link_to "Volver a la lista", contacts_path %></p>
+<p>
+  <%= link_to "Editar", edit_contact_path(@contact) %> |
+  <%= link_to "Volver a la lista", contacts_path %>
+</p>
